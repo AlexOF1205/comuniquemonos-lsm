@@ -1,23 +1,28 @@
 # Comuniquémonos
 
-Aplicación de escritorio para aprender las vocales en lengua de señas. Muestra cómo se hace cada seña, te pide repetirla frente a la cámara y te dice si la reconoció.
+A desktop app for learning the vowels in sign language. It shows how each sign is made, asks you to repeat it in front of the camera, and tells you whether it recognized it. The interface is in Spanish.
 
-![Pantalla de inicio](docs/inicio.png)
+![Home screen](docs/inicio.png)
 
-![Lección de las vocales](docs/leccion.png)
+![Vowel lesson](docs/leccion.png)
 
-## Qué incluye
+## Features
 
-- **Aprender:** lección guiada de A, E, I, O, U. Cada letra se aprueba al sostener la seña un momento.
-- **Practicar:** cámara libre que indica qué vocal estás haciendo.
-- **Abecedario:** lámina de consulta.
-- **Clasificación y perfil:** progreso de cada persona, guardado solo en tu equipo.
+- **Learn (Aprender):** a guided lesson for A, E, I, O, U. You pass each letter by holding the sign for a moment.
+- **Practice (Practicar):** a free camera mode that tells you which vowel you are signing.
+- **Alphabet (Abecedario):** a reference chart.
+- **Ranking and profile (Clasificación, Perfil):** each person's progress, stored only on your computer.
 
-## Instalación
+## Installation
 
-Necesitas una cámara y Python 3.10, 3.11 o 3.12 de 64 bits (se recomienda 3.11).
+You need a camera and 64-bit Python 3.10, 3.11 or 3.12 (3.11 recommended).
 
-Windows:
+```bash
+git clone https://github.com/AlexOF1205/comuniquemonos-lsm.git
+cd comuniquemonos-lsm
+```
+
+Windows (Command Prompt):
 
 ```bat
 py -3.11 -m venv .venv
@@ -26,7 +31,7 @@ pip install -r requirements.txt
 python -m comuniquemonos
 ```
 
-macOS o Linux:
+macOS or Linux:
 
 ```bash
 python3.11 -m venv .venv
@@ -35,40 +40,40 @@ pip install -r requirements.txt
 python -m comuniquemonos
 ```
 
-En Linux puede faltar Tkinter: `sudo apt install python3-tk`.
+On Linux you may need to install Tkinter: `sudo apt install python3-tk`.
 
-Si en Windows MediaPipe no encuentra sus archivos, mueve el proyecto a una ruta sin acentos ni eñes.
+If MediaPipe cannot find its files on Windows, move the project to a path without accents or other special characters.
 
-### Usar otra cámara
+### Using another camera
 
 ```bash
 python -m comuniquemonos --camara 1
-python -m comuniquemonos --camara http://DIRECCION_DEL_TELEFONO:4747/video
+python -m comuniquemonos --camara http://PHONE_ADDRESS:4747/video
 ```
 
-La segunda forma sirve para usar el teléfono con DroidCam. También puedes definir la variable `COMUNIQUEMONOS_CAMARA`.
+The second form lets you use your phone with DroidCam. You can also set the `COMUNIQUEMONOS_CAMARA` environment variable.
 
-## Cómo funciona
+## How it works
 
-1. MediaPipe ubica 21 puntos de la mano en cada fotograma.
-2. Los puntos se centran en la muñeca y se escalan por el tamaño de la mano, para que no importe la distancia a la cámara.
-3. Un bosque aleatorio (scikit-learn) decide la vocal. Se entrena solo la primera vez que abres la cámara y se guarda en `~/.comuniquemonos`.
-4. La seña se aprueba tras 10 fotogramas seguidos con 80 % de confianza o más.
+1. MediaPipe locates 21 hand landmarks in each frame.
+2. The landmarks are centered on the wrist and scaled by hand size, so the distance to the camera does not matter.
+3. A random forest (scikit-learn) predicts the vowel. It trains itself the first time you open the camera and is saved in `~/.comuniquemonos`.
+4. A sign is accepted after 10 consecutive frames with at least 80% confidence.
 
-## Resultados y límites
+## Results and limitations
 
-Evaluación con bloques de tomas que el modelo no vio (`python -m comuniquemonos.entrenamiento.evaluar`):
+Evaluated on blocks of samples the model had not seen (`python -m comuniquemonos.entrenamiento.evaluar`):
 
-| Prueba | Acierto | Con confianza suficiente |
+| Test | Accuracy | Correct with enough confidence |
 | --- | --- | --- |
-| Sin cambios | 100 % | 98.8 % |
-| Mano a la mitad de tamaño | 100 % | 98.8 % |
-| Mano contraria (espejo) | 100 % | 98.8 % |
-| Mano girada 15 grados | 100 % | 98.4 % |
+| Unchanged | 100% | 98.8% |
+| Hand at half size | 100% | 98.8% |
+| Opposite hand (mirrored) | 100% | 98.8% |
+| Hand rotated 15 degrees | 100% | 98.4% |
 
-Estas cifras son optimistas: los datos son 500 tomas de **una sola persona**, en un mismo lugar, y las variantes son simuladas. Con otras manos el resultado puede bajar. El modelo solo conoce las cinco vocales, así que otra seña parecida puede confundirse con una de ellas.
+These figures are optimistic: the data consists of 500 samples from **a single person** in one location, and the variations are simulated. Accuracy may drop with other people's hands. The model only knows the five vowels, so a similar-looking sign may be mistaken for one of them.
 
-## Agregar tus propias muestras
+## Adding your own samples
 
 ```bash
 python -m comuniquemonos.entrenamiento.capturar --salida fotos
@@ -76,9 +81,9 @@ python -m comuniquemonos.entrenamiento.extraer fotos
 python -m comuniquemonos.entrenamiento.evaluar
 ```
 
-Las fotos quedan en `fotos/`, que Git ignora. Al repositorio solo llegan las coordenadas de la mano, en `comuniquemonos/datos/puntos_vocales.csv`. El modelo se vuelve a entrenar solo cuando ese archivo cambia.
+Photos are saved in `fotos/`, which Git ignores. Only the hand coordinates are stored in the repository, in `comuniquemonos/datos/puntos_vocales.csv`. The model retrains automatically when that file changes.
 
-## Desarrollo
+## Development
 
 ```bash
 pip install pytest ruff
@@ -88,20 +93,20 @@ ruff check .
 
 ```text
 comuniquemonos/
-  interfaz/        ventana, pantallas y componentes
-  vision/          cámara, características y clasificador
-  entrenamiento/   captura, extracción y evaluación
-  datos/           puntos de la mano para entrenar
-  recursos/        imágenes
-tests/             pruebas
+  interfaz/        window, screens and components
+  vision/          camera, features and classifier
+  entrenamiento/   capture, extraction and evaluation
+  datos/           hand landmarks used for training
+  recursos/        images
+tests/             tests
 ```
 
-## Pendiente
+## Roadmap
 
-- Reunir muestras de más personas.
-- Revisar la lámina del abecedario: no incluye la Ñ, por lo que puede no corresponder a la Lengua de Señas Mexicana.
-- Agregar las siguientes lecciones.
+- Collect samples from more people.
+- Review the alphabet chart: it does not include the letter Ñ, so it may not match Mexican Sign Language (LSM).
+- Add the next lessons.
 
-## Licencia
+## License
 
-© 2026 Alejandro Daniel Ortiz Fernández. El código se publica bajo la [licencia MIT](LICENSE). Las imágenes de `comuniquemonos/recursos/vocales/` y la lámina `abecedario.jpg` pueden pertenecer a terceros y no están cubiertas por ella.
+© 2026 Alejandro Daniel Ortiz Fernández. The code is released under the [MIT License](LICENSE). The images in `comuniquemonos/recursos/vocales/` and the `abecedario.jpg` chart may belong to third parties and are not covered by it.
