@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comuniquemonos"
+dynamic = ["version"]
+description = "Aprende las vocales en lengua de señas con tu cámara"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Alejandro Daniel Ortiz Fernández" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "mediapipe>=0.10.14,<=0.10.21",
+    "numpy>=1.26,<2",
+    "scikit-learn>=1.5,<2",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+comuniquemonos = "comuniquemonos.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "comuniquemonos.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["comuniquemonos*"]
+
+[tool.setuptools.package-data]
+comuniquemonos = ["recursos/*", "recursos/vocales/*", "datos/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Fotos de entrenamiento: muestran a personas, no se publican
+fotos/
+data/
+
+# Modelos generados
+*.p
+*.pickle
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

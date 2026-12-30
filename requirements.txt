@@ -1,0 +1,5 @@
+# Versiones con las que se desarrolló el proyecto (Python 3.11).
+mediapipe==0.10.21
+numpy==1.26.4
+scikit-learn==1.6.1
+pillow==11.2.1
